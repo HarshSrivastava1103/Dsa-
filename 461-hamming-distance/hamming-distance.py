@@ -20,3 +20,4 @@ class Solution:
              if bit1[i] != bit2[i]:
                 count += 1
         return count
+ 
