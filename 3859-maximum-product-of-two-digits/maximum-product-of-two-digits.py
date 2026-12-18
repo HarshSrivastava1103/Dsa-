@@ -1,19 +1,4 @@
 class Solution:
     def maxProduct(self, n: int) -> int:
-        second = 0 
-        first = 0 
-
-        while n > 0:
-            digit = n % 10
-
-            if digit > first:
-                second = first
-                first = digit
-
-            elif digit > second:
-                second = digit
-
-            n = n // 10
-    
-        return first * second 
-        
+        digits = sorted(str(n))
+        return int(digits[-1]) * int(digits[-2])
