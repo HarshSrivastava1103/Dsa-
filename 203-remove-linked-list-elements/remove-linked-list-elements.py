@@ -1,11 +1,19 @@
 class Solution:
-    def removeElements(self, head: Optional[ListNode], val: int) -> Optional[ListNode]:
-        ans = ListNode(0, head)
-        dummy = ans
-
-        while dummy:
-            while dummy.next and dummy.next.val == val:
-                dummy.next = dummy.next.next
-            dummy = dummy.next
+    def removeElements(self, head, val):
+        """
+        :type head: ListNode
+        :type val: int
+        :rtype: ListNode
+        """
         
-        return ans.next
+        dummy_head = ListNode(-1)
+        dummy_head.next = head
+        
+        current_node = dummy_head
+        while current_node.next != None:
+            if current_node.next.val == val:
+                current_node.next = current_node.next.next
+            else:
+                current_node = current_node.next
+                
+        return dummy_head.next
