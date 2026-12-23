@@ -1,13 +1,8 @@
 class Solution:
-    def twoSum(self, nums, target):
-        num_map = {}  # Dictionary to store number and its index
-        #DSA
-        for i in range(len(nums)):
-            complement = target - nums[i]
-            
-            # If complement already exists in dictionary
-            if complement in num_map:
-                return [num_map[complement], i]
-            
-            # Store current number with its index
-            num_map[nums[i]] = i
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        pair_idx = {}
+
+        for i, num in enumerate(nums):
+            if target - num in pair_idx:
+                return [i, pair_idx[target - num]]
+            pair_idx[num] = i
