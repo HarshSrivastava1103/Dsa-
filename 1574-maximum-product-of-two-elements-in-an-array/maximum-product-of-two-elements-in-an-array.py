@@ -1,5 +1,10 @@
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
-        nums.sort(reverse= True)
-        ans = (nums[0]-1)*(nums[1]-1)
-        return ans
+        res = 0
+        cur_max = nums[0]
+
+        for i in range(1, len(nums)):
+            res = max(res, (cur_max - 1) * (nums[i] - 1))
+            cur_max = max(cur_max, nums[i])
+
+        return res        
